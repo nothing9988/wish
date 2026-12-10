@@ -329,7 +329,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       mood: "morning",
     },
 
-    // MEMORY 04 (Kamati Baug Sundays — 6-photo chronological stack)
+    // MEMORY 04 (Kamati Baug Sundays — 7-item chronological stack)
     {
       id: "mem-04-kamatibaug",
       variant: "memory",
@@ -351,6 +351,12 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
           image: "./assets/memories/06_2023-04-08.jpg",
           aspectRatio: 2.438,
           caption: "08 Apr 2023",
+        },
+        {
+          video: "./assets/videos/vid_2023-12-27_dance1.mp4",
+          poster: "./assets/videos/vid_2023-12-27_dance1-poster.jpg",
+          aspectRatio: 0.564,
+          caption: "27 Dec 2023",
         },
         {
           image: "./assets/memories/06b_2024-08-19.jpg",
@@ -455,27 +461,17 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       mood: "sunset",
     },
 
-    // MEMORY 09 (Dance Practice in Kamati Bagh — 2-video chronological stack)
+    // MEMORY 09 (Dance Practice in Kamati Baug)
     {
       id: "mem-08-vid-kamatibaug",
       variant: "memory",
       eyebrow: "MEMORY 09 · VIDEO",
-      title: "Dance Practice in Kamati Bagh",
+      video: "./assets/videos/vid_2023-12-27_garden.mp4",
+      poster: "./assets/videos/vid_2023-12-27_garden-poster.jpg",
+      aspectRatio: 0.564,
+      caption: "27 Dec 2023",
+      title: "Dance Practice in Kamati Baug",
       message: "I know it's my fault — I'm not really good at dancing 😅",
-      stack: [
-        {
-          video: "./assets/videos/vid_2023-12-27_dance1.mp4",
-          poster: "./assets/videos/vid_2023-12-27_dance1-poster.jpg",
-          aspectRatio: 0.564,
-          caption: "27 Dec 2023",
-        },
-        {
-          video: "./assets/videos/vid_2023-12-27_garden.mp4",
-          poster: "./assets/videos/vid_2023-12-27_garden-poster.jpg",
-          aspectRatio: 0.564,
-          caption: "27 Dec 2023",
-        },
-      ],
       mood: "sunset",
     },
 
