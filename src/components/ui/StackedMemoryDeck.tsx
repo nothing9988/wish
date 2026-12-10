@@ -67,7 +67,7 @@ export function StackedMemoryDeck({
   const draggingRef = useRef(false);
   const videoElRef = useRef<HTMLVideoElement>(null);
   const [swipeDir, setSwipeDir] = useState<number>(0);
-  const [videoMuted, setVideoMuted] = useState<boolean>(false);
+  const [videoMuted, setVideoMuted] = useState<boolean>(true);
 
   const count = items.length;
   const safeIdx = ((activeIdx % count) + count) % count;
@@ -79,6 +79,10 @@ export function StackedMemoryDeck({
   const resolvedVideoSrc = useMemo(() => mediaVault.resolve(current.video), [current.video]);
   const resolvedPosterSrc = useMemo(() => mediaVault.resolve(current.poster), [current.poster]);
   const resolvedImageSrc = useMemo(() => mediaVault.resolve(current.image), [current.image]);
+
+  useEffect(() => {
+    setVideoMuted(true);
+  }, [current.video, safeIdx]);
 
   useEffect(() => {
     if (!hasVideo) return;
@@ -116,6 +120,7 @@ export function StackedMemoryDeck({
 
   const openCurrentMedia = () => {
     if (hasVideo && current.video) {
+      const wasMuted = videoMuted;
       setVideoMuted(true);
       if (videoElRef.current) videoElRef.current.muted = true;
       onOpenMedia({
@@ -123,6 +128,7 @@ export function StackedMemoryDeck({
         src: current.video,
         poster: current.poster,
         silent: current.silentVideo,
+        muted: Boolean(current.silentVideo || wasMuted),
         aspectRatio: current.aspectRatio ?? 1,
         caption: current.caption || "",
         subCaption: current.subCaption,

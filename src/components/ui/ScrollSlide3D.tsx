@@ -77,7 +77,7 @@ export function ScrollSlide3D({
 
   const [detectedRatio, setDetectedRatio] = useState<number>(slide.aspectRatio ?? 1);
   const [activeStackIdx, setActiveStackIdx] = useState<number>(0);
-  const [videoMuted, setVideoMuted] = useState<boolean>(false);
+  const [videoMuted, setVideoMuted] = useState<boolean>(true);
   const [stackVideoAudible, setStackVideoAudible] = useState<boolean>(false);
   const [isPeelingTape, setIsPeelingTape] = useState<boolean>(false);
 
@@ -89,13 +89,13 @@ export function ScrollSlide3D({
     if (wasLightboxOpenRef.current && !isLightboxOpen) {
       setIsPeelingTape(false);
       if (hasVideo) {
-        setVideoMuted(false);
+        setVideoMuted(true);
       }
     }
     wasLightboxOpenRef.current = isLightboxOpen;
   }, [hasVideo, isLightboxOpen]);
 
-  // Attempt unmuted playback by default on video memories; gracefully fall back if browser blocks autoplay
+  // Keep memory videos muted by default until the user taps the audio badge
   useEffect(() => {
     if (!hasVideo || hasStack) return;
     const vid = videoElRef.current;
@@ -199,6 +199,7 @@ export function ScrollSlide3D({
   };
 
   const handleExpandVideo = () => {
+    const wasMuted = videoMuted;
     setVideoMuted(true);
     if (videoElRef.current) {
       videoElRef.current.muted = true;
@@ -208,6 +209,7 @@ export function ScrollSlide3D({
       src: slide.video!,
       poster: slide.poster,
       silent: slide.silentVideo,
+      muted: Boolean(slide.silentVideo || wasMuted),
       aspectRatio: activeRatio,
       caption: activeCaption || activeTitle || slide.eyebrow || "",
     });

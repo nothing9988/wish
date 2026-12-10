@@ -40,6 +40,7 @@ export function App() {
   const [countdownRunId, setCountdownRunId] = useState<number>(0);
   const [lightboxMedia, setLightboxMedia] = useState<LightboxMedia | null>(null);
   const [inlineVideoAudible, setInlineVideoAudible] = useState<boolean>(false);
+  const [lightboxVideoAudible, setLightboxVideoAudible] = useState<boolean>(false);
 
   const memoriesChapterIdx = cfg.slides.findIndex((s) => s.id === "section-2-intro");
   const memoriesStartSlideIndex = memoriesChapterIdx >= 0 ? 1 + memoriesChapterIdx : totalSlides;
@@ -114,9 +115,8 @@ export function App() {
 
   // Duck background music softly while an unmuted memory video is playing
   useEffect(() => {
-    const lightboxAudible = Boolean(lightboxMedia?.type === "video" && !lightboxMedia.silent);
-    celebrationAudio.setVideoDucking(Boolean(lightboxAudible || inlineVideoAudible));
-  }, [inlineVideoAudible, lightboxMedia]);
+    celebrationAudio.setVideoDucking(Boolean(lightboxVideoAudible || inlineVideoAudible));
+  }, [inlineVideoAudible, lightboxVideoAudible]);
 
   // 5-Second Flip-Clock & Child Voice Countdown ("Five..One -> YAAAY!") -> Confetti + Hero below
   useEffect(() => {
@@ -608,7 +608,11 @@ export function App() {
       )}
 
       {/* Clean Fullscreen Photo & Video Preview */}
-      <LightboxModal media={lightboxMedia} onClose={() => setLightboxMedia(null)} />
+      <LightboxModal
+        media={lightboxMedia}
+        onClose={() => setLightboxMedia(null)}
+        onVideoAudioActive={setLightboxVideoAudible}
+      />
     </>
   );
 }

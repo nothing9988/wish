@@ -7,6 +7,7 @@ export interface LightboxMedia {
   src: string;
   poster?: string;
   silent?: boolean;
+  muted?: boolean;
   aspectRatio?: number;
   caption: string;
   subCaption?: string;
@@ -15,6 +16,7 @@ export interface LightboxMedia {
 interface LightboxModalProps {
   media: LightboxMedia | null;
   onClose: () => void;
+  onVideoAudioActive?: (active: boolean) => void;
 }
 
 /**
@@ -22,14 +24,19 @@ interface LightboxModalProps {
  * paper texture, beveled shadow, and handwritten caption) toward the camera
  * after the wall tape has peeled off.
  */
-export function LightboxModal({ media, onClose }: LightboxModalProps) {
+export function LightboxModal({ media, onClose, onVideoAudioActive }: LightboxModalProps) {
   const [detectedRatio, setDetectedRatio] = useState<number>(media?.aspectRatio ?? 1);
 
   useEffect(() => {
     if (media?.aspectRatio) {
       setDetectedRatio(media.aspectRatio);
     }
-  }, [media]);
+    const isAudible = Boolean(media?.type === "video" && !media.silent && !media.muted);
+    onVideoAudioActive?.(isAudible);
+    return () => {
+      onVideoAudioActive?.(false);
+    };
+  }, [media, onVideoAudioActive]);
 
   useEffect(() => {
     if (!media) return;
@@ -91,7 +98,11 @@ export function LightboxModal({ media, onClose }: LightboxModalProps) {
                   autoPlay
                   playsInline
                   preload="auto"
-                  muted={Boolean(media.silent)}
+                  muted={Boolean(media.silent || media.muted)}
+                  onVolumeChange={(e) => {
+                    const el = e.currentTarget;
+                    onVideoAudioActive?.(Boolean(!media.silent && !el.muted && el.volume > 0));
+                  }}
                   loop
                 />
               ) : (
