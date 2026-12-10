@@ -968,7 +968,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       eyebrow: "BEHIND THE SCENES",
       segments: [
         { text: "It took ", size: "md" },
-        { text: "9 hours", emphasis: true, size: "lg", breakAfter: true },
+        { text: "many hours", emphasis: true, size: "lg", breakAfter: true },
         { text: "to completely build", size: "md", breakAfter: true },
         { text: "this website.", emphasis: true, size: "lg", breakAfter: true },
         { text: "I hope you will like it.", emphasis: true, size: "lg" },
