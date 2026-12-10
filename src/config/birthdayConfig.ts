@@ -83,7 +83,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
         { text: "12:23 PM", emphasis: true, size: "lg", breakAfter: true },
         { text: "and I suddenly realised", size: "md", breakAfter: true },
         { text: "that tomorrow is", size: "md", breakAfter: true },
-        { text: "your birthday !!!", emphasis: true, size: "xl" },
+        { text: "your birthday!!!", emphasis: true, size: "xl" },
       ],
       showFlourish: true,
       sticker: "shocked",
@@ -144,8 +144,8 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       eyebrow: "WISH 01",
       segments: [
         { text: "achieve your ", size: "md" },
-        { text: "goals", emphasis: true, size: "lg", breakAfter: true },
-        { text: "and most importantly", size: "md", breakAfter: true },
+        { text: "goals,", emphasis: true, size: "lg", breakAfter: true },
+        { text: "and, most importantly,", size: "md", breakAfter: true },
         { text: "stay happy", emphasis: true, size: "xl" },
       ],
       showFlourish: true,
@@ -181,7 +181,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
         { text: "bonding", emphasis: true, size: "xl", breakAfter: true },
         { text: "will become", size: "md", breakAfter: true },
         { text: "stronger and stronger,", emphasis: true, size: "lg", breakAfter: true },
-        { text: "and we always ", size: "md" },
+        { text: "and we'll always ", size: "md" },
         { text: "stay close", emphasis: true, size: "lg", breakAfter: true },
         { text: "no matter where life takes us.", size: "md" },
       ],
@@ -295,7 +295,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       variant: "memory",
       eyebrow: "MEMORY 02",
       title: "First Parul Event Together",
-      message: "That was the first event we attended together — we had a lot of fun, took many pictures, and enjoyed as much as we could.",
+      message: "That was the first event we attended together — we had a lot of fun, took many pictures, and enjoyed it as much as we could.",
       stack: [
         {
           image: "./assets/memories/03_2023-02-17.jpg",
@@ -325,7 +325,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       aspectRatio: 0.409,
       caption: "22 Feb 2023",
       title: "Formal Day at Parul University",
-      message: "We gathered in a break to take photos together because it was Formal Day in Parul University.",
+      message: "We gathered during a break to take photos together because it was Formal Day at Parul University.",
       mood: "morning",
     },
 
@@ -335,7 +335,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       variant: "memory",
       eyebrow: "MEMORY 04",
       title: "Kamati Baug Sundays",
-      message: "We used to meet every Sunday and spend good time with each other.",
+      message: "We used to meet every Sunday and spend quality time with each other.",
       stack: [
         {
           image: "./assets/memories/05_2023-03-12.jpg",
@@ -386,7 +386,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       aspectRatio: 0.563,
       caption: "31 Oct 2023",
       title: "First Navratri Together",
-      message: "The best night with chaos — I'll never forget this day.",
+      message: "The best night full of chaos — I'll never forget this day.",
       mood: "golden",
     },
 
@@ -396,7 +396,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       variant: "memory",
       eyebrow: "MEMORY 06",
       title: "Parul's Break Diaries",
-      message: "Always curious to meet in break time, having fun and lunch together.",
+      message: "Always eager to meet during break time, having fun and sharing lunch together.",
       stack: [
         {
           image: "./assets/memories/12_snap-621368503.jpg",
@@ -539,7 +539,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       variant: "memory",
       eyebrow: "MEMORY 12",
       title: "Ujjain Trip",
-      message: "Our first longest trip and unforgettable — had a lot of fun together, night out, and enjoyed every moment. Still wish we had more time.",
+      message: "Our first long, unforgettable trip — had a lot of fun together on our night out and enjoyed every moment. Still wish we had more time.",
       stack: [
         {
           image: "./assets/memories/15_2024-01-26a.jpg",
@@ -594,7 +594,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       aspectRatio: 0.75,
       caption: "05 Oct 2024",
       title: "Second Navratri Together",
-      message: "Attended second Navratri together — didn't play that much, just went for a few days and enjoyed our own company.",
+      message: "Attended our second Navratri together — didn't play that much, just went for a few days and enjoyed each other's company.",
       mood: "sunset",
     },
 
@@ -749,7 +749,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
         { text: "a little bit weird,", emphasis: true, size: "lg", breakAfter: true },
         { text: "because I felt like", size: "md", breakAfter: true },
         { text: "we weren't as close as before.", size: "md", breakAfter: true },
-        { text: "I felt a bit away from you", size: "md", breakAfter: true },
+        { text: "I felt a bit distant from you", size: "md", breakAfter: true },
         { text: "and isolated —", size: "md", breakAfter: true },
         { text: "but there were", size: "md", breakAfter: true },
         { text: "several reasons behind it.", size: "md", breakAfter: true },
@@ -786,7 +786,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       aspectRatio: 1.773,
       caption: "06 Jan 2026",
       title: "Group Singing",
-      message: "On that day, I discovered some hidden talent that you were hiding.",
+      message: "On that day, I discovered a talent you'd been hiding.",
       mood: "evening",
     },
 
@@ -827,7 +827,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       aspectRatio: 1.775,
       caption: "11 Apr 2026",
       title: "Shivrajpur Beach",
-      message: "It was really fun swimming at that beach — I hope we can visit there again.",
+      message: "It was really fun swimming at that beach — I hope we can go back there again.",
       mood: "golden",
     },
 
@@ -904,7 +904,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
         { text: "everything with you.", size: "md", breakAfter: true },
         { text: "Our bond had its ups and downs,", size: "md", breakAfter: true },
         { text: "hard times almost got us", size: "md", breakAfter: true },
-        { text: "away from each other —", size: "md", breakAfter: true },
+        { text: "away from each other.", size: "md", breakAfter: true },
         { text: "But look,", size: "md", breakAfter: true },
         { text: "we are still here.", emphasis: true, size: "xl" },
       ],
@@ -918,8 +918,8 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       segments: [
         { text: "We overcame so many obstacles,", size: "md", breakAfter: true },
         { text: "and I can truly say", size: "md", breakAfter: true },
-        { text: "this relation would never exist", size: "md", breakAfter: true },
-        { text: "if you didn't hold my hand.", emphasis: true, size: "lg", breakAfter: true },
+        { text: "this bond would never exist", size: "md", breakAfter: true },
+        { text: "if you hadn't held my hand.", emphasis: true, size: "lg", breakAfter: true },
         { text: "You really made a major impact", size: "md", breakAfter: true },
         { text: "in my life —", emphasis: true, size: "lg", breakAfter: true },
         { text: "and I'll always be", size: "md", breakAfter: true },
@@ -934,8 +934,8 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       density: "balanced",
       segments: [
         { text: "I realised it very late", size: "md", breakAfter: true },
-        { text: "and in a very hard way —", size: "md", breakAfter: true },
-        { text: "but I wish I still have time", size: "md", breakAfter: true },
+        { text: "and the hard way —", size: "md", breakAfter: true },
+        { text: "but I hope I still have time", size: "md", breakAfter: true },
         { text: "to make this bond", size: "md", breakAfter: true },
         { text: "stronger and stronger.", emphasis: true, size: "lg" },
       ],
@@ -968,12 +968,12 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       eyebrow: "BEHIND THE SCENES",
       segments: [
         { text: "It took ", size: "md" },
-        { text: "8 hours", emphasis: true, size: "lg", breakAfter: true },
+        { text: "9 hours", emphasis: true, size: "lg", breakAfter: true },
         { text: "to completely build", size: "md", breakAfter: true },
         { text: "this website.", emphasis: true, size: "lg", breakAfter: true },
         { text: "I've put so much effort into it —", size: "md", breakAfter: true },
         { text: "I hope you will like it,", emphasis: true, size: "lg", breakAfter: true },
-        { text: "and that my efforts feel", size: "md", breakAfter: true },
+        { text: "and that my effort feels", size: "md", breakAfter: true },
         { text: "worth the time I spent.", emphasis: true, size: "lg" },
       ],
       showFlourish: true,
