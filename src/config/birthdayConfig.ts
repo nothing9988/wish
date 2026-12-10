@@ -971,7 +971,6 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
         { text: "9 hours", emphasis: true, size: "lg", breakAfter: true },
         { text: "to completely build", size: "md", breakAfter: true },
         { text: "this website.", emphasis: true, size: "lg", breakAfter: true },
-        { text: "I've put so much effort into it —", size: "md", breakAfter: true },
         { text: "I hope you will like it,", emphasis: true, size: "lg", breakAfter: true },
         { text: "and that my effort feels", size: "md", breakAfter: true },
         { text: "worth the time I spent.", emphasis: true, size: "lg" },
