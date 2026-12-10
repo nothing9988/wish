@@ -664,7 +664,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       aspectRatio: 0.564,
       caption: "31 Dec 2025",
       title: "Temple Courtyard",
-      message: "Being selfish — if you don't look beautiful, delete the video! 😂😜",
+      message: "Being selfish — delete the video! 😂😜",
       mood: "evening",
     },
 
