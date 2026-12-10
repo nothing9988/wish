@@ -29,6 +29,7 @@ export function App() {
   // timerStep: 0..4 => 23:59:55..59, 5 => 00:00:00 (11 DEC 2026, stopped at top)
   const [coreReady, setCoreReady] = useState<boolean>(false);
   const [coreProgress, setCoreProgress] = useState<number>(0);
+  const [audioGateOpen, setAudioGateOpen] = useState<boolean>(false);
   const [timerStep, setTimerStep] = useState<number>(0);
   const [heroRevealed, setHeroRevealed] = useState<boolean>(false);
   const [showScrollCue, setShowScrollCue] = useState<boolean>(false);
@@ -60,8 +61,11 @@ export function App() {
         extraTasks: [celebrationAudio.preloadCorePack()],
         maxWaitMs: 4500,
       })
-      .then(() => {
+      .then(async () => {
         if (!mounted) return;
+        const canAutoPlay = await celebrationAudio.probeAutoplay();
+        if (!mounted) return;
+        setAudioGateOpen(canAutoPlay);
         setCoreReady(true);
         mediaVault.startBackgroundPreload(cfg.slides);
       });
@@ -116,7 +120,7 @@ export function App() {
 
   // 5-Second Flip-Clock & Child Voice Countdown ("Five..One -> YAAAY!") -> Confetti + Hero below
   useEffect(() => {
-    if (!coreReady) return;
+    if (!coreReady || !audioGateOpen) return;
     let step = 0;
     setTimerStep(0);
     celebrationAudio.playCountdownSecond(5);
@@ -152,7 +156,7 @@ export function App() {
       if (heroTimer !== null) window.clearTimeout(heroTimer);
       if (cueTimer !== null) window.clearTimeout(cueTimer);
     };
-  }, [cfg.friendName.length, cfg.opening.greetingPrefix, coreReady, countdownRunId]);
+  }, [audioGateOpen, cfg.friendName.length, cfg.opening.greetingPrefix, coreReady, countdownRunId]);
 
   // Keep Screen 0 confetti ("graffiti") & party-popper SFX looping one by one after midnight
   useEffect(() => {
@@ -216,7 +220,7 @@ export function App() {
     const lightboxOpen = Boolean(lightboxMedia);
 
     const stepWithCooldown = (delta: number) => {
-      if (!coreReady) return;
+      if (!coreReady || !audioGateOpen) return;
       const now = Date.now();
       if (now < swipeLockUntilRef.current) return;
       swipeLockUntilRef.current = now + 420;
@@ -271,7 +275,12 @@ export function App() {
       window.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [coreReady, goToSlide, lightboxMedia]);
+  }, [audioGateOpen, coreReady, goToSlide, lightboxMedia]);
+
+  const handleEnterWithSound = () => {
+    void celebrationAudio.unlockNow();
+    setAudioGateOpen(true);
+  };
 
   const handleToggleSound = () => {
     const next = celebrationAudio.toggle();
@@ -391,9 +400,9 @@ export function App() {
         )}
       </button>
 
-      {/* Mobile Autoplay Unlock Hint (shown only if browser pauses audio before first tap) */}
+      {/* Mobile Autoplay Unlock Hint (shown only if browser pauses audio after countdown started) */}
       <AnimatePresence>
-        {soundEnabled && audioBlocked && (
+        {coreReady && audioGateOpen && soundEnabled && audioBlocked && (
           <motion.button
             key="audio-unlock-pill"
             type="button"
@@ -443,8 +452,48 @@ export function App() {
             )}
           </AnimatePresence>
 
+          <AnimatePresence>
+            {coreReady && !audioGateOpen && activeSlideIndex === 0 && (
+              <motion.button
+                key="gift-entrance-gate"
+                type="button"
+                className="stage-slide gift-gate-stage"
+                onClick={handleEnterWithSound}
+                aria-label={`Tap anywhere to open ${cfg.friendName}'s birthday surprise with sound`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.16 } }}
+              >
+                <div className="gift-gate-inner">
+                  <div className="torn-sticker-card gift-gate-sticker" aria-hidden="true">
+                    <div className="sticker-mini-tape" />
+                    <div className="torn-paper-cutout">
+                      <img
+                        src={mediaVault.resolve("./assets/stickers/hearts.jpg")}
+                        data-asset-src="./assets/stickers/hearts.jpg"
+                        alt=""
+                      />
+                    </div>
+                  </div>
+                  <p className="gift-gate-eyebrow">{cfg.opening.eyebrow}</p>
+                  <h1 className="gift-gate-title">
+                    A little surprise
+                    <span>for {cfg.friendName}</span>
+                  </h1>
+                  <motion.p
+                    className="gift-gate-cue"
+                    animate={{ opacity: [0.55, 1, 0.55], y: [0, -3, 0] }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    Tap anywhere to begin
+                  </motion.p>
+                </div>
+              </motion.button>
+            )}
+          </AnimatePresence>
+
           <AnimatePresence mode="wait">
-            {coreReady && activeSlideIndex === 0 && (
+            {coreReady && audioGateOpen && activeSlideIndex === 0 && (
               <motion.section
                 key="screen-0"
                 className="stage-slide hero-composite-stage"

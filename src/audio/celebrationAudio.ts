@@ -116,13 +116,48 @@ class CelebrationAudioEngine {
         if (ctx.state === "running") {
           this.setBlocked(false);
           this.syncMusicTargets(true);
+        } else {
+          this.setBlocked(true);
         }
       })
       .catch(() => {
         this.setBlocked(true);
       });
-    this.setBlocked(true);
     return ctx;
+  }
+
+  /**
+   * Checks synchronously/quickly whether the browser permits unmuted autoplay on cold load.
+   */
+  async probeAutoplay(): Promise<boolean> {
+    if (!this.enabled) return true;
+    const ctx = this.getAudioContext();
+    if (!ctx) {
+      this.setBlocked(false);
+      return true;
+    }
+    if (ctx.state === "running") {
+      this.setBlocked(false);
+      return true;
+    }
+    try {
+      await Promise.race([
+        ctx.resume(),
+        new Promise<void>((resolve) => {
+          if (typeof window !== "undefined") {
+            window.setTimeout(resolve, 180);
+          } else {
+            resolve();
+          }
+        }),
+      ]);
+    } catch {
+      // Blocked state handled cleanly below
+    }
+    const currentState = ctx.state as AudioContextState;
+    const running = currentState === "running";
+    this.setBlocked(!running);
+    return running;
   }
 
   private loadAsset(key: AssetKey): Promise<AudioBuffer | null> {
@@ -360,6 +395,7 @@ class CelebrationAudioEngine {
     this.unlockAttached = true;
 
     const unlock = () => {
+      this.primeMusicChannels();
       const ctx = this.getAudioContext();
       if (!ctx) return;
       if (ctx.state === "running") {
@@ -383,18 +419,46 @@ class CelebrationAudioEngine {
     const cleanup = () => {
       window.removeEventListener("pointerdown", unlock);
       window.removeEventListener("touchstart", unlock);
+      window.removeEventListener("touchend", unlock);
       window.removeEventListener("click", unlock);
       window.removeEventListener("keydown", unlock);
     };
 
     window.addEventListener("pointerdown", unlock, { passive: true });
     window.addEventListener("touchstart", unlock, { passive: true });
+    window.addEventListener("touchend", unlock, { passive: true });
     window.addEventListener("click", unlock, { passive: true });
     window.addEventListener("keydown", unlock, { passive: true });
   }
 
+  private primeMusicChannels(): void {
+    const keys: MusicKey[] = ["wishes", "memories"];
+    keys.forEach((key) => {
+      const channel = this.ensureMusicChannel(key);
+      if (!channel) return;
+      if (this.desiredTrack === key || !channel.el.paused) return;
+
+      this.applyChannelGain(channel, 0);
+      channel.targetGain = 0;
+      const p = channel.el.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          if (this.desiredTrack !== key && channel.targetGain === 0) {
+            channel.el.pause();
+            try {
+              channel.el.currentTime = 0;
+            } catch {
+              // Ignore seek errors before metadata is loaded
+            }
+          }
+        }).catch(() => {});
+      }
+    });
+  }
+
   async unlockNow(): Promise<void> {
     this.preloadAll();
+    this.primeMusicChannels();
     const ctx = this.getAudioContext();
     if (!ctx) return;
     if (ctx.state !== "running") {

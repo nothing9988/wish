@@ -1570,6 +1570,73 @@ body {
   transition: transform 0.22s ease-out;
 }
 
+.gift-gate-stage {
+  background: none;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  user-select: none;
+  text-align: center;
+  color: var(--text-main);
+}
+
+.gift-gate-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 88vw;
+}
+
+.gift-gate-sticker {
+  width: clamp(92px, 25vw, 114px);
+  margin-bottom: 4px;
+}
+
+.gift-gate-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 2px 12px rgba(10, 5, 2, 0.88);
+}
+
+.gift-gate-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 8.8vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--text-main);
+  text-shadow: 0 8px 28px rgba(10, 5, 2, 0.9);
+}
+
+.gift-gate-title span {
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2.85rem, 12.2vw, 3.85rem);
+  color: #ffdf9a;
+  text-shadow:
+    0 8px 30px rgba(10, 5, 2, 0.88),
+    0 0 26px rgba(245, 202, 123, 0.3);
+}
+
+.gift-gate-cue {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  text-shadow: 0 2px 12px rgba(12, 7, 4, 0.92);
+}
+
 @media (min-width: 768px) {
   .stage-slide {
     max-width: 680px;

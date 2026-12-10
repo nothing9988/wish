@@ -8,14 +8,17 @@ const CORE_IMAGE_URLS = [
   "./assets/stickers/laugh.jpg",
 ] as const;
 
-const CORE_AUDIO_URLS = ["./assets/audio/bgm-wishes.mp3"] as const;
+const CORE_AUDIO_URLS = [
+  "./assets/audio/bgm-wishes.mp3",
+  "./assets/audio/bgm-memories.mp3",
+] as const;
 
 const EXTRA_BG_IMAGE_URLS = [
   "./assets/stickers/giggle.jpg",
   "./assets/stickers/teary.jpg",
 ] as const;
 
-const EXTRA_BG_AUDIO_URLS = ["./assets/audio/bgm-memories.mp3"] as const;
+const EXTRA_BG_AUDIO_URLS: readonly string[] = [];
 
 export interface MediaVaultStats {
   coreReady: boolean;
