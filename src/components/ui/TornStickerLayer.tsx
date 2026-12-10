@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 import { motion } from "framer-motion";
 import { mediaVault } from "../../utils/mediaVault";
 
@@ -16,50 +16,56 @@ interface TornStickerLayerProps {
 }
 
 const FLOATING_HEARTS = [
-  { x: "10%", y: "14%", size: 22, delay: 0.1, dur: 5.2, rot: -14 },
-  { x: "83%", y: "18%", size: 19, delay: 0.5, dur: 4.8, rot: 16 },
-  { x: "9%", y: "74%", size: 20, delay: 0.3, dur: 5.6, rot: 12 },
-  { x: "84%", y: "72%", size: 24, delay: 0.7, dur: 4.9, rot: -12 },
-  { x: "22%", y: "83%", size: 14, delay: 0.9, dur: 4.3, rot: -8 },
-  { x: "75%", y: "83%", size: 15, delay: 0.4, dur: 5.1, rot: 10 },
+  { x: "9%", y: "14%", size: 24, delay: 0.08, dur: 5.2, rot: -14 },
+  { x: "82%", y: "16%", size: 22, delay: 0.35, dur: 4.8, rot: 16 },
+  { x: "6%", y: "44%", size: 17, delay: 0.55, dur: 4.9, rot: -18 },
+  { x: "86%", y: "47%", size: 18, delay: 0.22, dur: 5.4, rot: 15 },
+  { x: "10%", y: "74%", size: 23, delay: 0.3, dur: 5.6, rot: 12 },
+  { x: "83%", y: "72%", size: 26, delay: 0.62, dur: 4.9, rot: -12 },
+  { x: "23%", y: "84%", size: 16, delay: 0.8, dur: 4.3, rot: -8 },
+  { x: "74%", y: "83%", size: 17, delay: 0.42, dur: 5.1, rot: 10 },
 ];
 
 export function TornStickerLayer({ heartsBg }: TornStickerLayerProps) {
+  const gradUid = useId();
   if (!heartsBg) return null;
 
   return (
     <div className="bg-decor-layer" aria-hidden="true">
       <div className="floating-hearts-field">
-        {FLOATING_HEARTS.map((h, idx) => (
-          <motion.div
-            key={idx}
-            className="floating-bg-heart"
-            style={{ left: h.x, top: h.y, width: h.size, height: h.size }}
-            initial={{ opacity: 0, scale: 0.5, y: 18, rotate: h.rot }}
-            animate={{
-              opacity: [0, 0.58, 0.44, 0.58],
-              scale: [0.85, 1.05, 0.95, 1.05],
-              y: [0, -14, 0],
-              rotate: [h.rot - 4, h.rot + 4, h.rot - 4],
-            }}
-            transition={{
-              duration: h.dur,
-              delay: h.delay,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          >
-            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="url(#bgHeartGrad)">
-              <defs>
-                <linearGradient id="bgHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#ffadc6" />
-                  <stop offset="100%" stopColor="#f5ca7b" />
-                </linearGradient>
-              </defs>
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-            </svg>
-          </motion.div>
-        ))}
+        {FLOATING_HEARTS.map((h, idx) => {
+          const gradId = `bgHeartGrad-${gradUid}-${idx}`;
+          return (
+            <motion.div
+              key={idx}
+              className="floating-bg-heart"
+              style={{ left: h.x, top: h.y, width: h.size, height: h.size }}
+              initial={{ opacity: 0, scale: 0.45, y: 18, rotate: h.rot }}
+              animate={{
+                opacity: [0, 0.84, 0.62, 0.84],
+                scale: [0.85, 1.08, 0.95, 1.08],
+                y: [0, -14, 0],
+                rotate: [h.rot - 5, h.rot + 5, h.rot - 5],
+              }}
+              transition={{
+                duration: h.dur,
+                delay: h.delay,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <svg viewBox="0 0 24 24" width="100%" height="100%" fill={`url(#${gradId})`}>
+                <defs>
+                  <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#ff9ebd" />
+                    <stop offset="100%" stopColor="#f5ca7b" />
+                  </linearGradient>
+                </defs>
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </motion.div>
+          );
+        })}
       </div>
     </div>
   );

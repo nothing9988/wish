@@ -71,16 +71,16 @@ export function WrittenText({
                 className="wt-char"
                 initial={{
                   opacity: 0,
-                  y: 6,
-                  clipPath: "inset(-25% 110% -25% -25%)",
+                  y: 7,
+                  clipPath: "inset(-25% 100% -25% -10%)",
                 }}
                 animate={{
                   opacity: 1,
                   y: 0,
-                  clipPath: "inset(-25% -25% -25% -25%)",
+                  clipPath: "inset(-25% -15% -25% -15%)",
                 }}
                 transition={{
-                  duration: 0.22,
+                  duration: 0.24,
                   delay,
                   ease: [0.22, 1, 0.36, 1],
                 }}

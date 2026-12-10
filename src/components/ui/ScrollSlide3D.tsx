@@ -158,7 +158,7 @@ export function ScrollSlide3D({
   const isStickyWish = Boolean(slide.stickyWish);
   const restTilt = slideIndex % 2 === 1 ? -1.4 : 1.4;
   const tapeAngle = slideIndex % 2 === 1 ? 2.2 : -2.0;
-  const textBaseDelay = hasMedia ? 0.44 : 0.12;
+  const textBaseDelay = hasMedia ? 0.44 : 0.22;
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const el = frameRef.current;
@@ -521,10 +521,10 @@ export function ScrollSlide3D({
                 baseDelay={!isStickyWish && slide.eyebrow ? textBaseDelay + 0.1 : textBaseDelay}
                 charStep={
                   variant === "greeting"
-                    ? 0.04
+                    ? 0.068
                     : slide.segments.reduce((n, seg) => n + seg.text.length, 0) > 140
-                      ? 0.015
-                      : 0.022
+                      ? 0.022
+                      : 0.03
                 }
                 showFlourish={slide.showFlourish}
                 className={
