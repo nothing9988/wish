@@ -772,7 +772,7 @@ export const BIRTHDAY_CONFIG: BirthdayConfig = {
       aspectRatio: 0.564,
       caption: "06 Jan 2026",
       title: "World's Best Gajar Halwa",
-      message: "I don't eat much of it, but I genuinely appreciate your skills that made me like gajar halwa.",
+      message: "I don't eat sweets much, but I genuinely appreciate your skills that made me like gajar halwa.",
       mood: "evening",
     },
 
